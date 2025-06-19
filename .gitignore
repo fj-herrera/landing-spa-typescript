@@ -1,0 +1,21 @@
+# node dependencies
+node_modules/
+
+# Vite build output
+dist/
+
+# Vite environment files (si los usas)
+.env
+.env.local
+.env.*.local
+
+# Logs
+*.log
+
+# Editor settings
+.vscode/
+.idea/
+.DS_Store
+
+# TypeScript
+*.tsbuildinfo

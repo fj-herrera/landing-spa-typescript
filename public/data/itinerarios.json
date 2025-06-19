@@ -1,0 +1,38 @@
+[
+  {
+    "codigo": "AA001",
+    "nombre": "Ruta por Madrid",
+    "categorias": ["clasico","seleccion"],
+    "tipoVuelo": "Directo",
+    "vuelos": "Esp-Prg Prg-Esp",
+    "imagen": "./images/madrid.jpg",
+    "ciudades": ["Centro","Alcorcon","Mostoles"],
+    "visitas":[
+      "El prado",
+      "El reina sofia",
+      "Caixa Forum",
+      "el thisen"
+    ],
+    "visitasOpcionales":[],
+    "comidas": "5"
+    
+  },
+  {
+    "codigo": "AA002",
+    "nombre": "Ruta por Madrid",
+    "categorias": ["clasico","seleccion"],
+    "tipoVuelo": "Directo",
+    "vuelos": "Esp-Prg Prg-Esp",
+    "imagen": "./images/madrid.jpg",
+    "ciudades": ["Centro","Alcorcon","Mostoles"],
+    "visitas":[
+      "El prado",
+      "El reina sofia",
+      "Caixa Forum",
+      "el thisen"
+    ],
+    "visitasOpcionales":[],
+    "comidas": "5"
+    
+  }
+]
