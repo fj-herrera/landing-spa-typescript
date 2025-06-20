@@ -1,5 +1,4 @@
-import { ItinerarioService } from "../services/ItinerarioService";
-import { ItinerariosView } from "../views/ItinerariosView";
+import { ItinerarioController } from "../controllers/ItinerarioController";
 
 export class Router {
   static init(): void {
@@ -11,16 +10,9 @@ export class Router {
     const origen = params.get("origen");
 
     if (origen) {
-      const lista = await ItinerarioService.cargarDesdeOrigen(origen);
-      ItinerariosView.render(lista);
+      await ItinerarioController.mostrarDesdeOrigen(origen);
     } else {
-      const app = document.getElementById("app");
-      if (app) {
-        app.innerHTML = `
-          <h1>Bienvenido a la landing</h1>
-          <p>Selecciona una sección del menú.</p>
-        `;
-      }
+      ItinerarioController.mostrarInicio();
     }
   }
 }
