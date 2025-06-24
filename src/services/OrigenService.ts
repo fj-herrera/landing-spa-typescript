@@ -9,7 +9,6 @@ export class OrigenService {
       try {
         const res = await fetch(`${RUTA_DATOS}${codigo}${EXTENSION_ARCHIVO}`);
         const json = await res.json();
-        console.log(`✅ JSON cargado para ${codigo}:`, json);
         const origen = new Origen(
           json.origen,
           json.codigo,
@@ -19,7 +18,7 @@ export class OrigenService {
           json.activo
         );
 
-        console.log(`📦 Objeto Origen creado para ${codigo}:`, origen);
+        
         if (origen.activo && origen.itinerarios?.some(i => i.activo)) {
           origenes.push(origen);
         }

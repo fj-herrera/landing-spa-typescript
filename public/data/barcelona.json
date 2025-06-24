@@ -26,7 +26,7 @@
         "1, 5 y 23 SEP",
         "5, 10, 17 y 21 OCT"
       ],
-      "precios":["3045","1967",""],
+      "precios":["2045","1967",""],
       "urlReserva": ["./iti1", "./iti2"],
       "pdfs": [
         "assets/pdf/ruta-bar.pdf",

@@ -19,7 +19,7 @@
   },
   {
     "codigo": "AA002",
-    "nombre": "Ruta por Madrid",
+    "nombre": "Ruta por barcelona",
     "categorias": ["clasico","seleccion"],
     "tipoVuelo": "Directo",
     "vuelos": "Esp-Prg Prg-Esp",

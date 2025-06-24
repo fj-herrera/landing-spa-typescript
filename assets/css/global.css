@@ -1,10 +1,79 @@
+:root {
+  --primary: #d50032;
+  --secondary: #212529;
+  --white-bg: #f8f9fa;
+  --primary-font: 'Roboto', sans-serif;
+  --radius: 16px;
+  --header-h: 140px;
+  --logo-h: 50px;
+  --etiqueta-sup: 0px 0px 16px 16px;
+}
+
+
+
+
+
+
 body {
-  font-family: Arial, sans-serif;
-  margin: 0;
-  padding: 20px;
+  font-family: var(--primary-font);
+  margin: 0;padding: 0;
 }
-.itinerario {
-  border: 1px solid #ccc;
-  padding: 10px;
-  margin-bottom: 10px;
+.hidden {
+  display: none;
 }
+
+/* ----------------------- 
+    HEADER
+ ------------------------- */
+header{
+  width: 100%; 
+  position: fixed; 
+  background-color:var(--primary); 
+  height: var(--header-h);display: block;
+}
+
+.logo-container{
+  margin: 0 auto;
+  width: 155px;
+  background-color: white;
+  padding: 20px 10px;
+  display: flex;
+  border-radius: var(--etiqueta-sup);
+}
+
+.logo-container a{
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  height: auto;
+}
+
+.logo{
+  height: var(--logo-h);
+}
+
+#post-header{
+  margin-top: var(--header-h);
+  position: absolute;
+  width: 100%;
+  height: 800px;
+  display: flex;
+  flex-direction: column;
+  background-color:var(--white-bg);
+}
+
+/* ----------------------- 
+    POST HEADER
+ ------------------------- */
+
+
+ /* ----------------------- 
+    ITINERARIOS
+ ------------------------- */
+
+ #itinerarios{
+    z-index: 99;
+    height: 400px;
+    width: 100%;
+    background-color: beige;
+ }
