@@ -1,25 +1,28 @@
 import { ORIGENES_VALIDOS, RUTA_DATOS, EXTENSION_ARCHIVO } from "../config/config";
 import { Origen } from "../models/Origen";
 
-// Clase para armar el meú a partir del json origenes
+// Clase para armar el menú a partir del json de orígenes
 export class OrigenService {
+  // Variable estática para guardar los orígenes ya cargados
+  private static _cache: Origen[] | null = null;
 
-  // Metódo estático que carga los origenes y devuelve una promesa de arrays de origenes
+  // Método estático que carga los orígenes y devuelve una promesa de arrays de orígenes
   static async cargarTodos(): Promise<Origen[]> {
-    
-    // Inicializacion de un array vacio
+    // Si ya están en caché, los devolvemos directamente
+    if (this._cache) return this._cache;
+
+    // Inicialización de un array vacío
     const origenes: Origen[] = [];
 
-    // Bucle para recorrer los orígenes validos
+    // Bucle para recorrer los orígenes válidos
     for (const codigo of ORIGENES_VALIDOS) {
       try {
-        
-        // Fetch para abrir el json de cada origen con sus atributos extra 
+        // Fetch para abrir el json de cada origen con sus atributos extra
         // que están fuera de itinerarios
         const res = await fetch(`${RUTA_DATOS}${codigo}${EXTENSION_ARCHIVO}`);
         const json = await res.json();
-        
-        // Instanciacion del origen
+
+        // Instanciación del origen
         const origen = new Origen(
           json.origen,
           json.codigo,
@@ -33,13 +36,15 @@ export class OrigenService {
         if (origen.activo && origen.itinerarios?.some(i => i.activo)) {
           origenes.push(origen);
         }
-      // Excepcion que salta si no se encuantra algun origen  
+
+      // Excepción que salta si no se encuentra algún origen
       } catch (e) {
         console.warn(`No se pudo cargar el origen ${codigo}`);
       }
     }
 
-    // Devuelve el array con los origenes ya validados
+    // Guardamos en caché y devolvemos el array con los orígenes ya validados
+    this._cache = origenes;
     return origenes;
   }
 }
