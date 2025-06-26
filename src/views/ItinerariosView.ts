@@ -1,19 +1,13 @@
-import { Itinerario } from "../models/Itinerario.js";
+import { Itinerario } from "../components/Itinerario";
+import { Itinerario as ItinerarioModel } from "../models/Itinerario";
 
 export class ItinerariosView {
+    static async render(lista: ItinerarioModel[], iata: string): Promise<void> {
+        const contenedor = document.getElementById("itinerarios");
+        if (!contenedor) return;
 
-  // Mertodo render que recibe el arrai itinerarios como param.
-  static render(lista: Itinerario[]): void {
-
-    // Selección del elemento contenedor en el doom.
-    const conItinerarios = document.getElementById("itinerarios");
-
-    // Si existe el contenedor pinta el listado de itinerarios
-    if (conItinerarios) {
-      conItinerarios.innerHTML = "";
-      conItinerarios.innerHTML += lista
-        .map(i => `<p>${i.nombre + " / " +i.precios[0]} </p>`)
-        .join("");
+        const htmls = await Promise.all(lista.map(it => Itinerario.render(it, iata)));
+        contenedor.innerHTML = htmls.join("");
     }
-  }
+
 }

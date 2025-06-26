@@ -1,0 +1,127 @@
+ <div id="{{id}}" class="container wow animate__fadeInUp">
+    <div class="row padding-10px-top">
+        <div class="col-xl-12 col-md-12 col-sm-12 col-xs-12 col-12 elemento">
+            <!-- TITULO -->
+            <div id="titulo" class="align-items-left col-12 ">
+                <div id='titulo-txt'>{{nombre}}</div>
+            </div>
+            <div id="bloque-i">
+                <!-- FOTO -->
+                <div class="foto">
+                    <div id="etiqueta-1"> CUPO ESPECIAL</div>
+                    <img id="foto-url" src="{{}}" />
+                </div>
+                <!-- BTNS -->
+                <div class="ver">
+                    <a id="boton-iti" class="boton-ver" href="" target="_blank">
+                        <span class="material-symbols-outlined ojo">visibility </span>&nbsp;
+                        <span class=""> ITINERARIO COMPLETO</span>
+                    </a>
+                </div>
+                <div class="pdf" id="pdf-flyer">
+                    <a id="boton-flyer" class="boton-pdf" href="" target="_blank">
+                        <button type="button" class="btn btn-outline-danger">
+                            <span class="material-symbols-outlined">download</span>
+                            <span class="descargar-txt"> DESCARGAR PDF</span>
+                        </button>
+                    </a>
+                </div>
+                <div class="pdf" id="pdf-oferta">
+                    <a id="boton-flyer-of" class="boton-pdf" href="" target="_blank">
+                        <button type="button" class="btn btn-outline-danger">
+                            <span class="material-symbols-outlined">download</span>
+                            <span class="descargar-txt"> DESCARGAR PDF 
+                                <span id="etiqueta-pdf">
+                                    <strong>OFERTA</strong>
+                                </span>
+                            </span>
+                        </button>
+                    </a>
+                </div>
+                <div id="botones">
+                    <div id="elemento-precio-of" class="contenedor-precio">
+                        <div class="reserva-2">
+                            <a id="ruta-ventas-of" class="boton-ventas" href="" target="_blank"><button type="button" class="btn btn-outline-danger"> <span class="reserva-txt">RESERVAR</span><span class="flecha material-symbols-outlined" >keyboard_tab</span></button></a>
+                        </div>
+                        <div class="precio"><span id="categoria-oferta" class="categoria-precio">Precio <strong> Oferta</strong></span><span class="desde">Desde </span><strong id="precio-c"></strong><span class="euro">€</span></div>
+                    </div>
+                    <div id="elemento-precio" class="contenedor-precio">
+                        <div class="reserva-2">
+                            <a id="ruta-ventas" class="boton-ventas" href="" target="_blank"><button type="button" class="btn btn-outline-danger"> <span class="reserva-txt">RESERVAR</span><span class="flecha material-symbols-outlined" >keyboard_tab</span></button></a>
+                        </div>
+                        <div class="precio"><span id="categoria-clasico" class="categoria-precio">Precio <strong> General</strong></span><span class="desde">Desde </span><strong id="precio-a">{{precio1}}</strong><span class="euro">€</span></div>
+                    </div>
+                    <div id="elemento-precio-s" class="contenedor-precio">
+                        <div class="reserva-2">
+                            <a id="ruta-ventas-s" class="boton-ventas" href="" target="_blank"><button type="button" class="btn btn-outline-danger"> <span class="reserva-txt">RESERVAR</span><span class="flecha material-symbols-outlined" >keyboard_tab</span></button></a>
+                        </div>
+                        <div class="precio-2"> <span  class="categoria-precio">Precio <strong>Sénior</strong></span><span class="desde">Desde </span><strong id="precio-b"></strong><span class="euro-2">€</span></div>
+                    </div>
+                </div>
+            </div>
+            <!-- INFO -->
+            <div id="info">
+                <!-- <div class="dias"> <span id="sol"><img src="./images/recursos/sol.svg" /></span><span id="dias"></span> / <span id="noches"></span></div>
+                <div id="sitios" class="sitios"><hr class="no-padding" style="margin-bottom: 8px;" ><span id="ciudades"></span></div>
+                <div  class="categorias"><strong>Categoría: </strong><span id="categorias"></span></div>
+                <div id="calendario" class="fechas" >
+                    <div>
+                        <img src="./images/recursos/calendar.svg">
+                        <strong>Fechas de salida</strong>
+                    </div>
+                    <hr>
+                    <span id="fechastxt"></span>
+                </div>
+                <div class="vuelos"><div><span class="material-symbols-outlined">flight_takeoff</span><strong>Vuelos</strong></div><hr><div id="vuelostxt">Bcn-Dbv ✈ Rjk-Bcn</div><br></div> -->
+                <!-- visitas -->
+                <!-- <div class="elemento lista">
+                <div class="accordion" id="accordion0">
+                    <div class="accordion-item">
+                        <div class="accordion-header" id="heading0"><button class="accordion-button collapsed no-padding" type="button" data-bs-toggle="collapse" data-bs-target="#collapse0" aria-expanded="true" aria-controls="collapse1"><span id="visitando" class="banderita"><img src="./images/recursos/visitando.png" /></span><span id="visitando-txt">El precio incluye</span></button><hr style="margin-top: 3px;"></div>
+                        <div id="collapse0" class="accordion-collapse collapse show" aria-labelledby="heading0" data-bs-parent="#accordionExample">
+                            <div class="accordion-body">
+                                <ul id="lista-visitas">
+                                    <li id="item-visita" ></li>
+                            </div>
+                        </div>
+                    </div>
+                </div> -->
+                <!-- Comidas opcionales -->
+                <!-- <div class="accordion" id="accordion001">
+                    <div id="extras" class="accordion-item">
+                        <div class="accordion-header " id="heading001">
+                            <button class="accordion-button collapsed no-padding paquetes" type="button" data-bs-toggle="collapse" data-bs-target="#collapse001" aria-expanded="true" aria-controls="collapse001">
+                                <span class="banderita material-symbols-outlined">shadow_add </span> &nbsp;SERVICIOS ADICIONALES OPCIONALES
+                            </button>
+                        </div>
+                        <div id="collapse001" class="accordion-collapse collapse" aria-labelledby="heading001" data-bs-parent="#accordionExample">
+                            <div class="accordion-body">
+                                <hr class="no-padding no-margin">
+                                <span id="excursiones" class="paquetes">
+                                    &nbsp;
+                                    <span class="visitas-opcionales material-symbols-outlined">map </span> <strong>CATEGORÍA OPCIÓN PAQUETE VISITAS</strong>
+                                </span>
+                                <hr id="separador-e" class="no-padding no-margin">
+                                <p id="intro-excursiones">Esta opción, además de las visitas incluidas en el programa base, incluye las siguientes visitas:</p>
+                                <ul id="lista-excursiones"  style="padding-top: 5px; padding-bottom: 5px;"> 
+                                    <li id="item-excursion"></li>
+                                </ul>
+                                <hr  class="no-padding no-margin">
+                                <hr   id="separador-e" class="no-padding no-margin"><span class="paquetes">
+                                &nbsp;
+                                <span id="comidas" class="paquetes">
+                                    <span class="visitas-opcionales material-symbols-outlined">restaurant </span><strong>CATEGORÍA OPCIÓN PAQUETE COMIDAS</strong> 
+                                </span>
+                                <hr id="separador-c" class="no-padding no-margin">
+                                <p id="intro-comidas">Este itinerario puede realizarse en la versión opción paquete de comidas.</p>
+                                <ul id="lista-comidas" style="padding-top: 5px;">
+                                    <li id="item-comida"></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div> -->
+            </div>
+        </div>      
+    </div>
+</div>
