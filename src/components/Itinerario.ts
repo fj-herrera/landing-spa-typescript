@@ -12,7 +12,6 @@ export class Itinerario {
       .replace("{{foto}}", it.imagen)
       .replace("{{precio1}}", it.precios[0].toString())
       //.replace("{{fechas}}", it.fechas.join(", "))
-    console.log("[render html]", html);
     return html;
   }
 }

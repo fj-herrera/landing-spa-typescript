@@ -36,13 +36,14 @@ export class Controller {
         // Cambia el bloque del legal segun la version
         const origenes = await OrigenService.cargarTodos();
         const origenActual = origenes.find((o) => o.id === origen);
-        const versionLegal = origenActual?.vLegal || "v1";
+        const versionLegal = origenActual?.vLegal || "1";
+        console.log("vlegl : " + versionLegal)
         // Renderiza el footer usando la vista
         FooterView.mostrar(versionLegal);
 
         // Renderiza los itinerarios usando la vista
         ItinerariosView.render(lista, origenActual!.iata);
-        console.log("Itinerarios cargados:", lista);
+        console.log(origen + " | Itinerarios cargados:", lista);
     }
 
     // Método estático para mostrar el estado inicial del contenedor de itinerarios
@@ -85,8 +86,7 @@ export class Controller {
             (origenActual === hrefOrigen || (origenActual === null && hrefOrigen === null));
 
             if (coincide) {link.classList.add("active");}
-            console.log(`[DEBUG] ${hrefBase}?origen=${hrefOrigen} 
-                vs ${rutaBase}?origen=${origenActual} → ${coincide}`);
+           
         });
     }
     

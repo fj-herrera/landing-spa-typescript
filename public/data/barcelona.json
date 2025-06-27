@@ -2,7 +2,7 @@
   "origen": "Barcelona",
   "codigo": "barcelona",
   "iata": "Bcn",
-  "vLegal": "2",
+  "vLegal": "v2",
   "activo": true,
   "itinerarios": [ 
     {

@@ -1,106 +1,199 @@
 :root {
-  --primary: #d50032;
-  --secondary: #212529;
-  --white-bg: #f8f9fa;
-  --primary-font: 'Roboto', sans-serif;
-  --radius: 16px;
-  --header-h: 140px;
-  --logo-h: 50px;
-  --etiqueta-sup: 0px 0px 16px 16px;
+    --primary: #d50032;
+    --secondary: #212529;
+    --white-bg: #f8f9fa;
+    --primary-font: 'Roboto', sans-serif;
+    --radius: 16px;
+    --header-h: 140px;
+    --logo-h: 50px;
+    --etiqueta-sup: 0px 0px 16px 16px;
 }
 
 
 
 
 
-
+ul {
+    list-style: none;
+}
 body {
-  font-family: var(--primary-font);
-  margin: 0;padding: 0;
+    font-family: var(--primary-font);
+    margin: 0;
+    padding: 0;
 }
+
 .hidden {
-  display: none;
+    display: none;
 }
 
 /* ----------------------- 
     HEADER
  ------------------------- */
-header{
-  width: 100%; 
-  position: fixed; 
-  background-color:var(--primary); 
-  height: var(--header-h);display: block;
+header {
+    z-index:10;
+    width: 100%;
+    position: fixed;
+    background-color: var(--primary);
+    height: var(--header-h);
+    display: block;
 }
 
-.logo-container{
-  margin: 0 auto;
-  width: 155px;
-  background-color: white;
-  padding: 20px 10px;
-  display: flex;
-  border-radius: var(--etiqueta-sup);
+.logo-container {
+    margin: 0 auto;
+    width: 155px;
+    background-color: white;
+    padding: 20px 10px;
+    display: flex;
+    border-radius: var(--etiqueta-sup);
 }
 
-.logo-container a{
-  display: flex;
-  justify-content: center;
-  width: 100%;
-  height: auto;
+.logo-container a {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    height: auto;
 }
 
-.logo{
-  height: var(--logo-h);
+.logo {
+    height: var(--logo-h);
 }
-
-.inicio{
-  margin-top: var(--header-h);
-  position: absolute;
-  width: 100%;
-  height: calc(100vh - var(--header-h));
-  display: flex;
-  flex-direction: column;
-  background-color:var(--white-bg);
-}
-.inicio #destacado{
-position: absolute;
-}
-
-.inicio nav{
-  position: absolute;
-}
-
-.itinerarios{
-  margin-top: var(--header-h);
-  position: absolute;
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  background-color:var(--white-bg);
-}
-.itinerarios #destacado{
-position: relative;
-}
-.video-fondo {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  display: block;
-}
-
 
 /* ----------------------- 
     POST HEADER
  ------------------------- */
 
+.inicio {
+    margin-top: var(--header-h);
+    position: absolute;
+    width: 100%;
+    height: calc(100vh - var(--header-h));
+    display: flex;
+    flex-direction: column;
+    background-color: var(--white-bg);
+}
 
- /* ----------------------- 
+.inicio div.grid {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.inicio #destacado {
+    display: flex;
+    margin: 0 auto;
+
+}
+
+.inicio nav {
+   
+    display: flex;
+  position: absolute;
+}
+
+.itinerarios.grid {
+    padding: 0px;
+    width: 100%;
+    display: block;
+}
+
+.itinerarios {
+    margin-top: var(--header-h);
+    position: absolute;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--white-bg);
+}
+
+.itinerarios .destacado {
+    height: var(--destacado-h);
+    position: relative;
+    display: flex;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.video-fondo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+}
+
+
+
+
+/* ----------------------- 
+    MENU-inicio
+ ------------------------- */
+
+.inicio nav{
+    width: 100%;
+}
+
+
+.menu-inicio{
+    display: flex;
+    width: 100%!important;
+    background-color: aqua;
+    justify-content: center;
+}
+
+.inicio ul{
+    height: 100%;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+
+}
+
+.inicio li{
+    margin: 0 5px;
+    text-align: center;
+    width: 100px; /*  Ancho fijo boton submenu*/
+    vertical-align: middle;
+    height: 100%;
+    background-color: #f8f9fa;
+}
+
+
+/* ----------------------- 
+    SUB-MENU
+ ------------------------- */
+
+.itinerarios nav{
+    height: 45px;
+    display: flex;
+    justify-content: center;
+    background-color: aqua;
+}
+
+.itinerarios ul{
+    height: 100%;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+
+}
+
+.itinerarios li{
+    margin: 0 5px;
+    text-align: center;
+    width: 100px; /*  Ancho fijo boton submenu*/
+    vertical-align: middle;
+    height: 100%;
+    background-color: #f8f9fa;
+}
+
+
+/* ----------------------- 
     ITINERARIOS
  ------------------------- */
 
- #itinerarios{
-    z-index: 99;
+.itinerarios #itinerarios {
+    display: flex;
+    z-index: 9;
     height: 400px;
-    width: 100%;
     background-color: beige;
- }
+}
