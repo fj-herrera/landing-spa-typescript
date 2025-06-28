@@ -10,9 +10,8 @@ Router.init();
 // Llama al servicio OrigenService para cargar todos los orígenes disponibles
 OrigenService.cargarTodos().then((origenes) => {
     console.log("Origenes:", origenes);
-    // Renderizado del menu con oriigenes cargados
-    MenuView.render(origenes);
 });
+
 // Lanza la aplicación.
 App.start();
 

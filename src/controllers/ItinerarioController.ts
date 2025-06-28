@@ -5,25 +5,48 @@ import { FooterView } from "../views/FooterView";
 import { OrigenService } from "../services/OrigenService";
 import { DESTACADO_PORTADA, MODO_PORTADA,ALTO_PORTADA, } from "../config/config";
 import { DESTACADO_ITINERARIO,MODO_ITINERARIO,ALTO_ITINERARIO,} from "../config/config";
+import { MenuView } from "../views/MenuView";
 
 // Define la clase controladora general de la landing
 export class Controller {
 
+    // Método para mostrar inicio
+    static async mostrarInicio(): Promise<void> {
+        const main = document.getElementById("post-header");
+        if (main) {
+            main.classList.remove("itinerarios");
+            main.classList.add("inicio");
+        }
+        FooterView.ocultar();
+        DestacadoView.render(DESTACADO_PORTADA, MODO_PORTADA, ALTO_PORTADA);
+        // Selecciona el contenedor y si existe cambia su contenido
+        const app = document.getElementById("itinerarios");
+        if (app) {
+          app.innerHTML = `
+            Listado de itinerarios
+          `;
+        }
+         const listaOrigenes = await OrigenService.cargarTodos();
+        MenuView.render(listaOrigenes, "inicio");
+    }
 
-    // Método estático asincrónico que muestra los itinerarios de un origen concreto
-    static async mostrarDesdeOrigen(origen: string): Promise<void> {
+    // Método para mostrar los itinerarios de un origen concreto
+    static async mostrarItinerarios(origen: string): Promise<void> {
+
         // Cambio de la clase en post-header -> itinerarios
         const main = document.getElementById("post-header");
         if (main) {
             main.classList.remove("inicio");
             main.classList.add("itinerarios");
         }
+
         // Renderiza el destacado
         DestacadoView.render(
             DESTACADO_ITINERARIO,
             MODO_ITINERARIO,
             ALTO_ITINERARIO
         );
+
         // Selecciona el contenedor y si existe le quita la class hidden
         const app = document.getElementById("itinerarios");
         if (app) {
@@ -44,26 +67,11 @@ export class Controller {
         // Renderiza los itinerarios usando la vista
         ItinerariosView.render(lista, origenActual!.iata);
         console.log(origen + " | Itinerarios cargados:", lista);
+       // Renderiza el menú en modo origen
+        MenuView.render(origenes, "origen");
     }
 
-    // Método estático para mostrar el estado inicial del contenedor de itinerarios
-    static mostrarInicio(): void {
-        const main = document.getElementById("post-header");
-        if (main) {
-            main.classList.remove("itinerarios");
-            main.classList.add("inicio");
-        }
-        FooterView.ocultar();
-        DestacadoView.render(DESTACADO_PORTADA, MODO_PORTADA, ALTO_PORTADA);
-        // Selecciona el contenedor y si existe cambia su contenido
-        const app = document.getElementById("itinerarios");
-        if (app) {
-          app.innerHTML = `
-            Listado de itinerarios
-          `;
-        }
-    }
-
+    // Método que marca como activo el enlace del menú que coincide con la ruta y origen actuales
     public static actualizarMenuActivo(): void {
         const hash = location.hash; // Ej: "#/itinerarios?origen=barcelona"
         const [rutaBase, paramStr] = hash.split("?");

@@ -140,22 +140,7 @@ header {
     justify-content: center;
 }
 
-.inicio ul{
-    height: 100%;
-    display: flex;
-    flex-direction: row;
-    justify-content: center;
 
-}
-
-.inicio li{
-    margin: 0 5px;
-    text-align: center;
-    width: 100px; /*  Ancho fijo boton submenu*/
-    vertical-align: middle;
-    height: 100%;
-    background-color: #f8f9fa;
-}
 
 
 /* ----------------------- 

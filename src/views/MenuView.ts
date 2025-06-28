@@ -8,20 +8,28 @@ export class MenuView {
         origenes: Origen[],
         modo: "inicio" | "origen" = "inicio"
     ): void {
+       console.log("Modo:", JSON.stringify(modo), "¿Es 'inicio'?", modo === "inicio");
         // Contenedor donde se va a cargar el menú
-        const ul = document.getElementById("menu");
+        const contMenu = document.getElementById("menu");
         // Si no existe <ul> sale del método
-        if (!ul) return;
+        if (!contMenu) return;
 
-        // Constante con las 2 clases para alternar en el menú segun icicio o itinerarios
-        const clase = modo === "inicio" ? "menu-inicio" : "menu-origen";
+        // Constante con las clases para alternar en el menú segun inicio o itinerarios
+        const clase = modo === "inicio" ? "btn-inicio" : "btn-origen";
+        const claseEstilo = modo === "inicio" ? "btn-danger" : "btn-outline-danger";
 
         // Sobre el array de origenes se hace un map para iterar cada origen
-        ul.innerHTML = origenes
-            .map(
-                (o) =>
-                    `<li class="${clase}"><a href="#/itinerarios?origen=${o.codigo}">${o.origen}</a></li>`
-            )
+        contMenu.innerHTML = origenes
+            .map(o => {
+                const claseFinal = `${o.iata.toLowerCase()} ${clase}`;
+                if (modo === "inicio") { 
+                    return `<a class="${claseFinal} ${claseEstilo}" href="#/itinerarios?origen=${o.codigo}">
+                        ${o.origen}</a>`;
+                } else {   
+                    return `<a class="${claseFinal} ${claseEstilo}" href="#/itinerarios?origen=${o.codigo}">
+                        ${o.origen}</a>`;
+                }
+            })
             .join("");
     }
 }
