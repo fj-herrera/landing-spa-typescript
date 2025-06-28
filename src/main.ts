@@ -4,8 +4,10 @@ import { OrigenService } from "./services/OrigenService.js";
 import { MenuView } from "./views/MenuView.js";
 import { Router } from "./core/Router.js";
 
-// Inicializa el enrutador de la aplicación
-Router.init();
+// Espera a que el DOM esté completamente cargado antes de inicializar el enrutador
+document.addEventListener("DOMContentLoaded", () => {
+    Router.init();
+});
 
 // Llama al servicio OrigenService para cargar todos los orígenes disponibles
 OrigenService.cargarTodos().then((origenes) => {
