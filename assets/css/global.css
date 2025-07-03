@@ -2,33 +2,65 @@
     --primary: #d50032;
     --secondary: #212529;
     --white-bg: #f8f9fa;
+    --orange:  #FF9A54;
+    --dark-gray: #666666;
+    --light-gray: #f2f2f2;
     --primary-font: 'Roboto', sans-serif;
     --radius: 16px;
-    --header-h: 140px;
-    --logo-h: 50px;
+    --header-h: 90px;
+    --logo-h: 45px;
     --etiqueta-sup: 0px 0px 16px 16px;
+    --etiqueta-inf: 16px 16px 0px 0px;
+    --etiqueta-izq: 0px 16px 16px 0px; 
 }
 
+/* ======================
+   SOBRESCRITURA BOOTSTRAP
+====================== */
+
+div.container-fluid{padding: 0px!important;}
 
 
-
-
-ul {
-    list-style: none;
+a.btn-outline-custom, 
+.btn.btn-outline-custom {
+  color: var(--primary);
+  border: 1px solid var(--primary);
+  background-color: white;
+  margin:0 3px;
 }
-body {
-    font-family: var(--primary-font);
-    margin: 0;
-    padding: 0;
+button.btn.btn-outline-custom{
+      margin:0px;
+}
+a.btn-outline-custom:hover,
+.btn.btn-outline-custom:hover {
+  background-color: var(--primary);
+  color: white;
+}
+.btn-check:checked+
+.btn, .btn.active, .btn.show, .btn:first-child:active, :not(.btn-check)
+.btn:active  {
+  background-color: var(--primary);
+  color: white;
+  border: 1px solid var(--primary);
 }
 
-.hidden {
-    display: none;
-}
+/* ======================
+   RESSET
+====================== */
 
-/* ----------------------- 
-    HEADER
- ------------------------- */
+ul {list-style: none;}
+body {font-family: var(--primary-font);margin: 0;padding: 0;}
+.hidden {display: none;}
+a { text-decoration: none;}
+
+
+* { transition: all 200ms ease-in-out;}
+
+/* ======================
+   HEADER
+====================== */
+
+
 header {
     z-index:10;
     width: 100%;
@@ -54,13 +86,12 @@ header {
     height: auto;
 }
 
-.logo {
-    height: var(--logo-h);
-}
+.logo {height: var(--logo-h);}
 
-/* ----------------------- 
-    POST HEADER
- ------------------------- */
+
+/* ======================
+   POST-HEADER: INICIO
+====================== */
 
 .inicio {
     margin-top: var(--header-h);
@@ -72,47 +103,9 @@ header {
     background-color: var(--white-bg);
 }
 
-.inicio div.grid {
-    width: 100%;
-    display: flex;
-    justify-content: center;
-}
-
-.inicio #destacado {
-    display: flex;
-    margin: 0 auto;
-
-}
-
-.inicio nav {
-   
-    display: flex;
-  position: absolute;
-}
-
-.itinerarios.grid {
-    padding: 0px;
-    width: 100%;
-    display: block;
-}
-
-.itinerarios {
-    margin-top: var(--header-h);
-    position: absolute;
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    background-color: var(--white-bg);
-}
-
-.itinerarios .destacado {
-    height: var(--destacado-h);
-    position: relative;
-    display: flex;
-    justify-content: center;
-    overflow: hidden;
-}
-
+.inicio div.grid {width: 100%;display: flex;justify-content: center;}
+.inicio #destacado {display: flex;margin: 0 auto;}
+.inicio nav {display: flex; position: absolute;}
 .video-fondo {
     width: 100%;
     height: 100%;
@@ -121,12 +114,37 @@ header {
     display: block;
 }
 
+/* ==========================
+   POST-HEADER: ITINERARIOS
+========================== */
+
+.itinerarios.grid {padding: 0px; width: 100%; display: block;}
+
+.itinerarios {
+
+    margin-top: var(--header-h);
+    position: absolute;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--white-bg);
+}
+
+ 
+.itinerarios div{height: max-content;}
+.itinerarios .destacado {
+    height: var(--destacado-h);
+    position: relative;
+    display: flex;
+    justify-content: center;
+    overflow: hidden;
+}
 
 
+/* ======================
+   MENU: INICIO
+====================== */
 
-/* ----------------------- 
-    MENU-inicio
- ------------------------- */
 
 .inicio nav{
     width: 100%;
@@ -136,49 +154,154 @@ header {
 .menu-inicio{
     display: flex;
     width: 100%!important;
-    background-color: aqua;
+    background-color: transparent;
     justify-content: center;
+    margin-top:400px;
 }
 
 
+/* ======================
+   MENU: ITINERARIOS
+====================== */
 
-
-/* ----------------------- 
-    SUB-MENU
- ------------------------- */
 
 .itinerarios nav{
     height: 45px;
     display: flex;
     justify-content: center;
-    background-color: aqua;
+    background-color:white;
+    align-items: center;
 }
 
-.itinerarios ul{
-    height: 100%;
+.menu-origen{
+    display: flex;
+    align-items: center;
+}
+
+nav.scroll-activo {
+    top: var(--header-h);
+    margin-top: 0px;
+    padding-top: 0px;
+    z-index:12;
+    position: fixed;
+    width: 100%;
+}
+
+/* ======================
+   CONTENEDOR: ITINERARIOS
+====================== */
+
+
+/* Contenedor de itinerarios */
+.itinerarios #itinerarios {
+    display: flex;
+    flex-flow: wrap;
+    z-index: 9;
+    height:max-content;
+    background-color: beige;
+    padding-top: 20px;
+}
+/* Cada Itinerario */
+#itinerarios div{
+    text-align: center;
+}
+
+
+/* ======================
+   CADA: ITINERARIO
+====================== */
+
+.titulo{
+    padding: 10px 20px;
+    background-color: var(--primary);
+    border-radius: var(--etiqueta-inf);
+    color: white;
+    font-size: x-large;
+    font-weight: bolder;
+}
+
+.bloque-i{
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    width:48%;
+    background-color: aqua;
+
+}
+
+.etiqueta-1{position: absolute; background-color: var(--orange); border-radius: var(--etiqueta-izq);
+    padding: 5px 20px 5px 30px;
+    margin-left: -10px;
+    margin-top: 5px;
+    color: white;
+}
+
+.foto-url{
+    max-width: 300px;
+    height: auto;
+}
+
+/* botones pdfs */
+
+.ver {width: 100%; text-align: center;}
+a.boton-ver {
+    text-align: center;
+    background-color: var(--light-gray);
+    padding: 6px 0px;
+    color: var(--dark-gray);
     display: flex;
     flex-direction: row;
     justify-content: center;
-
+    align-items: center;
+    border-bottom: 0px 0px 5px 5px;
+}
+a.boton-ver:hover{
+    background-color: #d50032;
+    color: white;
+    font-weight: 600;
 }
 
-.itinerarios li{
-    margin: 0 5px;
-    text-align: center;
-    width: 100px; /*  Ancho fijo boton submenu*/
-    vertical-align: middle;
-    height: 100%;
-    background-color: #f8f9fa;
+.ojo{font-size: 16px !important;}
+.boton-ver span {font-size: 12px; font-weight: 600;}
+
+
+.pdf{
+    width:100%;
+}
+
+.pdf:has(.mitad) {
+    display: inline-block;
+    width: 50%;
 }
 
 
-/* ----------------------- 
-    ITINERARIOS
- ------------------------- */
 
-.itinerarios #itinerarios {
+
+.boton-pdf button {
+    width: 100%;
     display: flex;
-    z-index: 9;
-    height: 400px;
-    background-color: beige;
+    text-align: center;
+    justify-content: center;
+    align-items: center;
+}
+
+.pdf span, 
+.reserva span{font-size: 14px;}
+
+
+
+
+
+
+
+
+.btn.hidden {
+  display: none;
+}
+
+
+
+.info{
+    width: 50%;
+    background-color: aqua;
 }

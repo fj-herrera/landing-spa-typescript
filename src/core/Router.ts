@@ -13,19 +13,27 @@ export function actualizarEstiloMenu(vista: "inicio" | "itinerarios"): void {
 }
 
 export class Router {
-    static init(): void {
-        if (!location.hash) {
-            location.hash = "#/inicio";
-        }
+   static init(): void {
 
-        window.addEventListener("hashchange", () => {
-            this.ruta().catch(console.error);
-        });
-
-        this.ruta().catch(console.error);
+    console.clear();
+    const currentHash = location.hash;
+    if (!location.hash) {
+        location.hash = "#/inicio";
+        // No llamamos directamente a ruta(), el cambio de hash dispara el evento
+        return;
     }
 
+    window.addEventListener("hashchange", () => {
+        this.ruta().catch(console.error);
+    });
+
+    // Si ya había hash, ejecutamos manualmente
+    this.ruta().catch(console.error);
+}   
+
     static async ruta(): Promise<void> {
+
+        console.clear(); // Limpia la consola en cada cambio de ruta
         const currentHash = location.hash;
 
         // Si la ruta no ha cambiado, no hacer nada

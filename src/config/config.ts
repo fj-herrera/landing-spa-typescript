@@ -1,18 +1,15 @@
-export const ORIGENES_VALIDOS = ["madrid", "barcelona"];
-
-export const RUTA_DATOS = "data/";
 
 export const EXTENSION_ARCHIVO = ".json";
 
-
 // Rutas
-
 export const IMG = "/assets/img/";
+export const PDF = "/pdfs/"
+export const RUTA_DATOS = "data/";
 
 // destacado para la portada
 export const DESTACADO_PORTADA = "assets/video-inicio.mp4";
 export const MODO_PORTADA: "video" | "imagen" | "html" = "video";
-export const ALTO_PORTADA = "calc(100vh - 140px)";
+export const ALTO_PORTADA = "calc(100vh - 80px)";
 
 // destacado para itinerarios
 export const DESTACADO_ITINERARIO = "assets/banner-home.jpg";

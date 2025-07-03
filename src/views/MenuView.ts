@@ -15,8 +15,8 @@ export class MenuView {
         if (!contMenu) return;
 
         // Constante con las clases para alternar en el menú segun inicio o itinerarios
-        const clase = modo === "inicio" ? "btn-inicio" : "btn-origen";
-        const claseEstilo = modo === "inicio" ? "btn-danger" : "btn-outline-danger";
+        const clase = modo === "inicio" ? "btn btn-inicio" : "btn btn-origen";
+        const claseEstilo = modo === "inicio" ? "btn-danger" : "btn-outline-custom btn-sm";
 
         // Sobre el array de origenes se hace un map para iterar cada origen
         contMenu.innerHTML = origenes

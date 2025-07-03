@@ -15,7 +15,7 @@
     "precios":["3045","1967",""],
     "urlReserva": ["./iti1", "./iti2"],
     "pdfs": [
-      "assets/pdf/ruta-bar.pdf",
+      "itinerario_completo.pdf",
       "assets/pdf/detalle-bar.pdf"
       ]
     },
@@ -29,7 +29,7 @@
       "precios":["3045","1967",""],
       "urlReserva": ["./iti1", "./iti2"],
       "pdfs": [
-        "assets/pdf/ruta-bar.pdf",
+        "itinerario_completo.pdf",
         "assets/pdf/detalle-bar.pdf"
       ]
     }  

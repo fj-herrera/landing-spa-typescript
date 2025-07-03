@@ -1,34 +1,34 @@
- <div id="{{id}}" class="container wow animate__fadeInUp">
+ <div id="{{id}}" class="container wow animate__fadeInUp col-6">
     <div class="row padding-10px-top">
         <div class="col-xl-12 col-md-12 col-sm-12 col-xs-12 col-12 elemento">
             <!-- TITULO -->
-            <div id="titulo" class="align-items-left col-12 ">
+            <div class="titulo align-items-left col-12 ">
                 <div id='titulo-txt'>{{nombre}}</div>
             </div>
-            <div id="bloque-i">
+            <div class="bloque-i">
                 <!-- FOTO -->
                 <div class="foto">
-                    <div id="etiqueta-1"> CUPO ESPECIAL</div>
-                    <img id="foto-url" src="{{}}" />
+                    <div class="etiqueta-1"> {{tipo_vuelo}}</div>
+                    <img class="foto-url" src="{{foto}}" />
                 </div>
                 <!-- BTNS -->
                 <div class="ver">
-                    <a id="boton-iti" class="boton-ver" href="" target="_blank">
+                    <a id="boton-iti" class="boton-ver" href="{{url_itiCompleto}}" target="_blank">
                         <span class="material-symbols-outlined ojo">visibility </span>&nbsp;
                         <span class=""> ITINERARIO COMPLETO</span>
                     </a>
                 </div>
                 <div class="pdf" id="pdf-flyer">
-                    <a id="boton-flyer" class="boton-pdf" href="" target="_blank">
-                        <button type="button" class="btn btn-outline-danger">
+                    <a id="boton-flyer" class="{{btn-pdf}}" href="{{url_flyer}}" target="_blank">
+                        <button type="button" class="btn btn-outline-custom">
                             <span class="material-symbols-outlined">download</span>
                             <span class="descargar-txt"> DESCARGAR PDF</span>
                         </button>
                     </a>
                 </div>
                 <div class="pdf" id="pdf-oferta">
-                    <a id="boton-flyer-of" class="boton-pdf" href="" target="_blank">
-                        <button type="button" class="btn btn-outline-danger">
+                    <a id="boton-flyer-of" class="{{btn-pdf-alt}}" href="{url-flyer-alt}" target="_blank">
+                        <button type="button" class="btn btn-outline-custom">
                             <span class="material-symbols-outlined">download</span>
                             <span class="descargar-txt"> DESCARGAR PDF 
                                 <span id="etiqueta-pdf">
@@ -60,7 +60,7 @@
                 </div>
             </div>
             <!-- INFO -->
-            <div id="info">
+            <div class="info">
                 <!-- <div class="dias"> <span id="sol"><img src="./images/recursos/sol.svg" /></span><span id="dias"></span> / <span id="noches"></span></div>
                 <div id="sitios" class="sitios"><hr class="no-padding" style="margin-bottom: 8px;" ><span id="ciudades"></span></div>
                 <div  class="categorias"><strong>Categoría: </strong><span id="categorias"></span></div>

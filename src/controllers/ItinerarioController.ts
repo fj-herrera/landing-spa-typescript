@@ -1,10 +1,13 @@
+/* Preferencias de config.ts */
+import { DESTACADO_PORTADA, MODO_PORTADA,ALTO_PORTADA, } from "../config/config";
+import { DESTACADO_ITINERARIO,MODO_ITINERARIO,ALTO_ITINERARIO,} from "../config/config";
+
+/* Resto de servicios y vistas */
 import { ItinerarioService } from "../services/ItinerarioService";
 import { ItinerariosView } from "../views/ItinerariosView";
 import { DestacadoView } from "../views/DestacadoView";
 import { FooterView } from "../views/FooterView";
 import { OrigenService } from "../services/OrigenService";
-import { DESTACADO_PORTADA, MODO_PORTADA,ALTO_PORTADA, } from "../config/config";
-import { DESTACADO_ITINERARIO,MODO_ITINERARIO,ALTO_ITINERARIO,} from "../config/config";
 import { MenuView } from "../views/MenuView";
 
 // Define la clase controladora general de la landing
@@ -22,9 +25,7 @@ export class Controller {
         // Selecciona el contenedor y si existe cambia su contenido
         const app = document.getElementById("itinerarios");
         if (app) {
-          app.innerHTML = `
-            Listado de itinerarios
-          `;
+          app.innerHTML = ``;
         }
          const listaOrigenes = await OrigenService.cargarTodos();
         MenuView.render(listaOrigenes, "inicio");
@@ -69,6 +70,7 @@ export class Controller {
         console.log(origen + " | Itinerarios cargados:", lista);
        // Renderiza el menú en modo origen
         MenuView.render(origenes, "origen");
+        ItinerariosView.activarScrollMenu();
     }
 
     // Método que marca como activo el enlace del menú que coincide con la ruta y origen actuales

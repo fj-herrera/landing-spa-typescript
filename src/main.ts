@@ -9,10 +9,12 @@ document.addEventListener("DOMContentLoaded", () => {
     Router.init();
 });
 
+/* Depuracion pòr consola de lso itinerarios */ 
+
 // Llama al servicio OrigenService para cargar todos los orígenes disponibles
-OrigenService.cargarTodos().then((origenes) => {
-    console.log("Origenes:", origenes);
-});
+// OrigenService.cargarTodos().then((origenes) => {
+//     console.log("Origenes:", origenes);
+// });
 
 // Lanza la aplicación.
 App.start();

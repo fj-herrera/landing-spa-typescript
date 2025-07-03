@@ -1,0 +1,4 @@
+[
+    {"origen": "Barcelona", "codigo": "barcelona", "iata": "Bcn", "vLegal": "2", "activo": true},
+    {"origen": "Madrid", "codigo": "madrid", "iata": "Mad", "vLegal": "1", "activo": true}
+]

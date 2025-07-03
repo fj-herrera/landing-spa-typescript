@@ -1,4 +1,4 @@
-import * as c from "../config/config";
+
 
 export class DestacadoView {
     static render(

@@ -1,55 +1,63 @@
-import { ORIGENES_VALIDOS,RUTA_DATOS,EXTENSION_ARCHIVO} from "../config/config";
+import { RUTA_DATOS,EXTENSION_ARCHIVO} from "../config/config";
 import { Origen } from "../models/Origen";
 
 // Clase para armar el menú a partir del json de orígenes
 export class OrigenService {
-    // Variable estática para guardar los orígenes ya cargados
-    private static _cache: Origen[] | null = null;
+  // Variable estática para guardar los orígenes ya cargados
+  private static _cache: Origen[] | null = null;
 
-    // Método estático que carga los orígenes y devuelve una promesa de arrays de orígenes
-    static async cargarTodos(): Promise<Origen[]> {
-        // Si ya están en caché, los devolvemos directamente
-        if (this._cache) return this._cache;
+  // Método estático que carga los orígenes y devuelve una promesa de arrays de orígenes
+  static async cargarTodos(): Promise<Origen[]> {
+    // Si ya están en caché, los devolvemos directamente
+    if (this._cache) return this._cache;
 
-        // Inicialización de un array vacío
-        const origenes: Origen[] = [];
+    const origenes: Origen[] = [];
 
-        // Bucle para recorrer los orígenes válidos
-        for (const codigo of ORIGENES_VALIDOS) {
-            try {
-                // Fetch para abrir el json de cada origen con sus atributos extra
-                // que están fuera de itinerarios
-                const res = await fetch(
-                    `${RUTA_DATOS}${codigo}${EXTENSION_ARCHIVO}`
-                );
-                const json = await res.json();
+    try {
+      // 1. Cargamos la lista base de orígenes desde un JSON común
+      // Este archivo contendrá solo los datos generales de cada origen
+      const resLista = await fetch(`${RUTA_DATOS}origenes${EXTENSION_ARCHIVO}`);
+      const lista = await resLista.json(); // Ejemplo: [{codigo: "madrid", activo: true}, ...]
 
-                // Instanciación del origen
-                const origen = new Origen(
-                    json.origen,
-                    json.codigo,
-                    json.iata,
-                    json.vLegal,
-                    json.itinerarios,
-                    json.activo
-                );
+      // 2. Recorremos cada uno de los orígenes listados
+      // Saltamos orígenes marcados como inactivos
+      for (const info of lista) {
+        if (!info.activo) continue;
 
-                // Validación antes de añadir el origen a origenes
-                if (
-                    origen.activo &&
-                    origen.itinerarios?.some((i) => i.activo)
-                ) {
-                    origenes.push(origen);
-                }
+        try {
+          // 3. Cargamos el JSON completo del origen (con itinerarios y demás)
+          console.trace("FETCH origenes.json");
+          const res = await fetch(`${RUTA_DATOS}${info.codigo}${EXTENSION_ARCHIVO}`);
+          const json = await res.json();
 
-                // Excepción que salta si no se encuentra algún origen
-            } catch (e) {
-                console.warn(`No se pudo cargar el origen ${codigo}`);
-            }
+          // 4. Instanciamos el objeto Origen con todos sus datos
+          const origen = new Origen(
+            info.origen,     
+            info.codigo,
+            info.iata,       
+            info.vLegal,
+            json.itinerarios,
+            info.activo
+         );
+
+          // 5. Validamos que tenga al menos un itinerario activo
+          if (origen.itinerarios?.some(i => i.activo)) {
+            origenes.push(origen);
+          }
+
+        } catch (e) {
+          // Si no se puede cargar el JSON de un origen, lo saltamos
+          console.warn(`No se pudo cargar el archivo JSON de ${info.codigo}`);
         }
+      }
 
-        // Guardamos en caché y devolvemos el array con los orígenes ya validados
-        this._cache = origenes;
-        return origenes;
+    } catch (e) {
+      // Si falla la carga de la lista base de orígenes
+      console.error("No se pudo cargar la lista de orígenes.");
     }
+
+    // Guardamos en caché y devolvemos los orígenes válidos
+    this._cache = origenes;
+    return origenes;
+  }
 }

@@ -2,6 +2,24 @@ import { Itinerario } from "../components/Itinerario";
 import { Itinerario as ItinerarioModel } from "../models/Itinerario";
 
 export class ItinerariosView {
+    // Metodo que aññade un listener del scroll y cambia la clase a nav
+    static activarScrollMenu(): void {
+        window.addEventListener("scroll", () => {
+            const nav = document.querySelector("nav");
+            const destacado = document.getElementById("destacado");
+
+            if (!nav || !destacado) return;
+
+            const umbral =  destacado.offsetHeight; 
+
+            if (window.scrollY > umbral) {
+                nav.classList.add("scroll-activo");
+            } else {
+                nav.classList.remove("scroll-activo");
+            }
+        });
+    }
+
     static async render(lista: ItinerarioModel[], iata: string): Promise<void> {
         const contenedor = document.getElementById("itinerarios");
         if (!contenedor) return;
