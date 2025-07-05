@@ -2,7 +2,8 @@
   {
     "codigo": "AA001",
     "nombre": "Ruta por Madrid",
-    "categorias": ["clasico","seleccion"],
+    "categorias": ["Clasico"],
+    "dias": "8",
     "tipoVuelo": "Directo",
     "vuelos": "Esp-Prg Prg-Esp",
     "imagen": "img-iti.jpg",
@@ -20,7 +21,8 @@
   {
     "codigo": "AA002",
     "nombre": "Ruta por barcelona",
-    "categorias": ["clasico","seleccion"],
+    "categorias": ["Clasico","Seleccion"],
+    "dias": "8",
     "tipoVuelo": "Directo",
     "vuelos": "Esp-Prg Prg-Esp",
     "imagen": "img-iti.jpg",
@@ -38,7 +40,27 @@
   {
     "codigo": "AA003",
     "nombre": "Ruta por barcelona",
-    "categorias": ["clasico","seleccion"],
+    "categorias": ["Clasico","Seleccion"],
+    "dias": "8",
+    "tipoVuelo": "Directo",
+    "vuelos": "Esp-Prg Prg-Esp",
+    "imagen": "img-iti.jpg",
+    "ciudades": ["Centro","Alcorcon","Mostoles"],
+    "visitas":[
+      "El prado",
+      "El reina sofia",
+      "Caixa Forum",
+      "el thisen"
+    ],
+    "visitasOpcionales":[],
+    "comidas": "5"
+    
+  },
+   {
+    "codigo": "AA004",
+    "nombre": "Ruta por barcelona",
+    "categorias": ["Clasico","Seleccion"],
+    "dias": "8",
     "tipoVuelo": "Directo",
     "vuelos": "Esp-Prg Prg-Esp",
     "imagen": "img-iti.jpg",

@@ -16,4 +16,7 @@ export const DESTACADO_ITINERARIO = "assets/banner-home.jpg";
 export const MODO_ITINERARIO: "video" | "imagen" | "html" = "imagen";
 export const ALTO_ITINERARIO = "400px";
 
+// Activar o desactivar el filtrado de fechas
+export const filtrarFechasPasadas = true;
+export const cadenciaFechas = 0;
 // propiedades sub menú

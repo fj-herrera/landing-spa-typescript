@@ -24,7 +24,12 @@ export class ItinerariosView {
         const contenedor = document.getElementById("itinerarios");
         if (!contenedor) return;
 
-        const htmls = await Promise.all(lista.map(it => Itinerario.render(it, iata)));
+        const htmls = await Promise.all(
+            lista
+            .filter(it => it.activo) // ⬅️ aquí está el cambio
+            .map(it => Itinerario.render(it, iata))
+        );
+
         contenedor.innerHTML = htmls.join("");
     }
 

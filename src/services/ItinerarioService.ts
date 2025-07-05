@@ -1,4 +1,5 @@
 import { Itinerario } from "../models/Itinerario";
+import { filtrarFechasFuturas } from "../services/fechasService";
 
 // Clase / Servicio para cargar los itinerarios
 export class ItinerarioService {
@@ -32,11 +33,20 @@ export class ItinerarioService {
                     origen.toUpperCase()
                 );
 
+
+                // Filtra las fechas válidas desde extra.fechas
+                const fechasValidas = filtrarFechasFuturas(extra.fechas);
+                // Genera el texto formateado para mostrar (opcional)
+                const fechasTexto = fechasValidas.join(" | ");
+                // Establece si está activo
+                const activo = fechasValidas.length > 0;
+
                 // Instamciación del objeto itinerario
                 return new Itinerario(
                     base.codigo,
                     base.nombre,
-                    extra.activo,
+                    activo, // sobrescribe el valor anterior
+                    base.dias,
                     base.categorias,
                     base.tipoVuelo,
                     vuelosFinal,
@@ -45,13 +55,15 @@ export class ItinerarioService {
                     base.visitas,
                     base.visitasOpcionales,
                     base.comidas,
-                    extra.fechas,
+                    fechasValidas,
                     extra.precios,
                     extra.urlReserva,
-                    extra.pdfs
+                    extra.pdfs,
+                    fechasTexto
                 );
                 // Elimina los Nulls devueltos cuando no encuentra coincidencia
             })
+            
             .filter(Boolean);
     }
 }

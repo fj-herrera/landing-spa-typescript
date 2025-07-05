@@ -7,26 +7,25 @@
       "1, 5 y 23 SEP",
       "5, 10, 17 y 21 OCT"
       ],
-    "precios":["3045","1967",""],
-    "urlReserva": ["./iti1", "./iti2"],
+    "precios":["3045","1967"],
+    "urlReserva": ["URL-iti1", "URL-iti2"],
     "pdfs": [
       "itinerario_completo.pdf",
-      "flyer.pdf",
-      "flyer-alt.pdf"
+      "flyer.pdf"
       ]
     },
     {
       "codigo": "AA002",
       "activo": true,
       "fechas":[
-        "1, 5 y 23 SEP",
-        "5, 10, 17 y 21 OCT"
+        "1, 2, 3 y 4 JUL"
+       
       ],
-      "precios":["2045","1967",""],
-      "urlReserva": ["./iti1", "./iti2"],
+      "precios":["2045"],
+      "urlReserva": ["URL-iti1"],
       "pdfs": [
         "itinerario_completo.pdf",
-        "assets/pdf/detalle-bar.pdf"
+        "flyer.pdf"
       ]
     },
     {
@@ -36,11 +35,29 @@
         "1, 5 y 23 SEP",
         "5, 10, 17 y 21 OCT"
       ],
-      "precios":["2045","1967",""],
-      "urlReserva": ["./iti1", "./iti2"],
+      "precios":["2000","1000","3000"],
+      "urlReserva": ["URL-iti1", "URL-iti2", "URL-iti3"],
       "pdfs": [
         "itinerario_completo.pdf",
-        "assets/pdf/detalle-bar.pdf"
+        "flyer.pdf",
+        "flyer.pdf-2"
+      ]
+    },
+    
+    {
+      "codigo": "AA004",
+      "activo": true,
+      "fechas":[
+        "1, 5 y 23 SEP",
+        "5, 10, 17 y 21 OCT"
+      ],
+      "precios":["","","3000"],
+      "urlReserva": ["", "", "URL-iti3"],
+      "pdfs": [
+        "itinerario_completo.pdf",
+        "",
+        "flyer.pdf-2"
+        
       ]
     }   
   ]
