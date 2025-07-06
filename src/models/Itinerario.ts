@@ -17,5 +17,6 @@ export class Itinerario {
         public urlReserva: string[],
         public pdfs: string[],
         public fechasTexto?: string, // ← Añadir esta línea
+        
     ) {}
 }

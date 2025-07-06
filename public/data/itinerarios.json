@@ -5,16 +5,16 @@
     "categorias": ["Clasico"],
     "dias": "8",
     "tipoVuelo": "Directo",
-    "vuelos": "Esp-Prg Prg-Esp",
+    "vuelos": "Esp-Prg ✈ Prg-Esp",
     "imagen": "img-iti.jpg",
     "ciudades": ["Centro","Alcorcon","Mostoles"],
     "visitas":[
-      "El prado",
+      "Avión ida y vuelta Origen/Pisa - Pisa/Origen. Tasas incluidas.",
       "El reina sofia",
       "Caixa Forum",
       "el thisen"
     ],
-    "visitasOpcionales":[],
+    "visitasOpcionales":["1", "2", "3"],
     "comidas": "5"
     
   },
@@ -24,7 +24,7 @@
     "categorias": ["Clasico","Seleccion"],
     "dias": "8",
     "tipoVuelo": "Directo",
-    "vuelos": "Esp-Prg Prg-Esp",
+    "vuelos": "Esp-Prg ✈ Prg-Esp",
     "imagen": "img-iti.jpg",
     "ciudades": ["Centro","Alcorcon","Mostoles"],
     "visitas":[
@@ -34,7 +34,7 @@
       "el thisen"
     ],
     "visitasOpcionales":[],
-    "comidas": "5"
+    "comidas": ""
     
   },
   {
@@ -43,7 +43,7 @@
     "categorias": ["Clasico","Seleccion"],
     "dias": "8",
     "tipoVuelo": "Directo",
-    "vuelos": "Esp-Prg Prg-Esp",
+    "vuelos": "Esp-Prg ✈ Prg-Esp",
     "imagen": "img-iti.jpg",
     "ciudades": ["Centro","Alcorcon","Mostoles"],
     "visitas":[
@@ -62,7 +62,7 @@
     "categorias": ["Clasico","Seleccion"],
     "dias": "8",
     "tipoVuelo": "Directo",
-    "vuelos": "Esp-Prg Prg-Esp",
+    "vuelos": "Esp-Prg ✈ Prg-Esp",
     "imagen": "img-iti.jpg",
     "ciudades": ["Centro","Alcorcon","Mostoles"],
     "visitas":[

@@ -34,7 +34,6 @@ export class Itinerario {
     static async render(it: ItinerarioModel, iata: string): Promise<string> {
         const response = await fetch("/templates/itinerario.html");
         let html = await response.text();
-        console.log(IMG + it.imagen);
 
         // URLs base
         const iataMin = iata.toLowerCase();
@@ -59,19 +58,35 @@ export class Itinerario {
         
         // Función que resalta en negrita las 3 letras del mes (al final del bloque)
         function resaltarMes(bloque: string): string {
-        return bloque.replace(/([A-Z]{3})(?=\s*$)/, "<strong>$1</strong>");
-        }
-
+        return bloque.replace(/([A-Z]{3})(?=\s*$)/, "<strong>$1</strong>");}
         // Aplica la función a cada bloque del array
         const bloquesConNegrita = (it.fechasTexto ?? "").split("|").map(b => resaltarMes(b.trim()));
 
         // Une los bloques transformados
         const fechasHTML = bloquesConNegrita.join(" ");
+        const visitasIncluidas = it.visitas.map(v => `<li>${v}</li>`).join("");    
+        
+        const vuelos = it.vuelos?.replace(/Esp/g, iata) ?? "";
+
+
+
+
+        const comidasTexto = it.comidas && Number(it.comidas) > 0
+        ? `${it.comidas}`
+        : "";
+
+        const extrasOpcionales = (it.visitasOpcionales ?? [])
+        .map(v => `<li>${v}</li>`).join("");
+
+        const mostrarExtras = (it.visitasOpcionales?.length ?? 0) > 0 || Number(it.comidas) > 0;
+        const claseExtras = mostrarExtras ? "" : "hidden";
+        const claseIntro1 = (it.visitasOpcionales?.length ?? 0) > 0 ? "intro-excursiones" : "intro-excuriones hidden";
+        const claseIntro2 = Number(it.comidas) > 0 ? "intro-comidas" : "intro-comidas hidden";
 
         // Reemplaza los marcadores con los datos reales
         html = html
             // Bloque izq.
-            .replace("{{id}}", `${iata}-${it.codigo}`)
+            .replace("{{id}}", `${iataMin}_${it.codigo}`)
             .replace("{{nombre}}", it.nombre)
             .replace("{{foto}}", `${IMG}${it.imagen}`)
             .replace("{{tipo_vuelo}}", `${it.tipoVuelo}`)
@@ -95,8 +110,14 @@ export class Itinerario {
             .replace("{{noches}}", noches)
             .replace("{{ciudades}}", lasCiudades)
             .replace("{{categorias}}", lasCategorias)
-            .replace("{{fechas}}", fechasHTML);
-
+            .replace("{{fechas}}", fechasHTML)
+            .replace("{{vuelos}}", vuelos)
+            .replace("{{visitasIncluidas}}", visitasIncluidas)
+            .replace("{{comidas}}", comidasTexto)
+            .replace("{{visitasOpcionales}}", extrasOpcionales)
+            .replace("{{claseExtras}}", claseExtras)
+            .replace("{{claseIntro1}}", claseIntro1)
+            .replace("{{claseIntro2}}", claseIntro2);
         return html;
     }
 }

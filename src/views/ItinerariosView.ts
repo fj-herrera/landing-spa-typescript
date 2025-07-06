@@ -1,5 +1,6 @@
 import { Itinerario } from "../components/Itinerario";
 import { Itinerario as ItinerarioModel } from "../models/Itinerario";
+import { Acordeon } from "../components/Acordeon";
 
 export class ItinerariosView {
     // Metodo que aññade un listener del scroll y cambia la clase a nav
@@ -31,6 +32,8 @@ export class ItinerariosView {
         );
 
         contenedor.innerHTML = htmls.join("");
+         // Instanciar acordeones desde la clase Acordeon
+        Acordeon.iniciarTodos();
     }
 
 }

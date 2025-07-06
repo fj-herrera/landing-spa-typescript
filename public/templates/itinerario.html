@@ -106,55 +106,62 @@
                     <hr>
                     <span id="fechastxt">{{fechas}}</span>
                 </div>
-                 <!--<div class="vuelos"><div><span class="material-symbols-outlined">flight_takeoff</span><strong>Vuelos</strong></div><hr><div id="vuelostxt">Bcn-Dbv ✈ Rjk-Bcn</div><br></div> -->
-                <!-- visitas -->
-                <!-- <div class="elemento lista">
-                <div class="accordion" id="accordion0">
-                    <div class="accordion-item">
-                        <div class="accordion-header" id="heading0"><button class="accordion-button collapsed no-padding" type="button" data-bs-toggle="collapse" data-bs-target="#collapse0" aria-expanded="true" aria-controls="collapse1"><span id="visitando" class="banderita"><img src="./images/recursos/visitando.png" /></span><span id="visitando-txt">El precio incluye</span></button><hr style="margin-top: 3px;"></div>
-                        <div id="collapse0" class="accordion-collapse collapse show" aria-labelledby="heading0" data-bs-parent="#accordionExample">
-                            <div class="accordion-body">
-                                <ul id="lista-visitas">
-                                    <li id="item-visita" ></li>
-                            </div>
-                        </div>
+                <div class="vuelos">
+                    <div>
+                        <span class="material-symbols-outlined">flight_takeoff</span>
+                        <strong>Vuelos</strong>
                     </div>
-                </div> -->
-                <!-- Comidas opcionales -->
-                <!-- <div class="accordion" id="accordion001">
-                    <div id="extras" class="accordion-item">
-                        <div class="accordion-header " id="heading001">
-                            <button class="accordion-button collapsed no-padding paquetes" type="button" data-bs-toggle="collapse" data-bs-target="#collapse001" aria-expanded="true" aria-controls="collapse001">
-                                <span class="banderita material-symbols-outlined">shadow_add </span> &nbsp;SERVICIOS ADICIONALES OPCIONALES
-                            </button>
-                        </div>
-                        <div id="collapse001" class="accordion-collapse collapse" aria-labelledby="heading001" data-bs-parent="#accordionExample">
-                            <div class="accordion-body">
-                                <hr class="no-padding no-margin">
-                                <span id="excursiones" class="paquetes">
-                                    &nbsp;
-                                    <span class="visitas-opcionales material-symbols-outlined">map </span> <strong>CATEGORÍA OPCIÓN PAQUETE VISITAS</strong>
-                                </span>
-                                <hr id="separador-e" class="no-padding no-margin">
-                                <p id="intro-excursiones">Esta opción, además de las visitas incluidas en el programa base, incluye las siguientes visitas:</p>
-                                <ul id="lista-excursiones"  style="padding-top: 5px; padding-bottom: 5px;"> 
-                                    <li id="item-excursion"></li>
-                                </ul>
-                                <hr  class="no-padding no-margin">
-                                <hr   id="separador-e" class="no-padding no-margin"><span class="paquetes">
-                                &nbsp;
-                                <span id="comidas" class="paquetes">
-                                    <span class="visitas-opcionales material-symbols-outlined">restaurant </span><strong>CATEGORÍA OPCIÓN PAQUETE COMIDAS</strong> 
-                                </span>
-                                <hr id="separador-c" class="no-padding no-margin">
-                                <p id="intro-comidas">Este itinerario puede realizarse en la versión opción paquete de comidas.</p>
-                                <ul id="lista-comidas" style="padding-top: 5px;">
-                                    <li id="item-comida"></li>
-                                </ul>
-                            </div>
-                        </div>
+                    <hr>
+                    <div id="vuelostxt">{{vuelos}}</div>
+                    <br>
+                </div>
+                <!-- Acordeón 1: El precio incluye -->
+                <div class="accordion-item incluye open">
+                    <button class="accordion-toggle">
+                        <span id="visitando" class="banderita">
+                            <img src="./assets/img/visitando.png" />
+                        </span>
+                        <span>El precio incluye</span>
+                        <span class="material-symbols-outlined arrow">stat_minus_1</span>
+                    </button>
+                    <hr>
+                    <div class="accordion-content">
+                        <ul>
+                            {{visitasIncluidas}}
+                        </ul>
                     </div>
-                </div> -->
+                </div>
+                <!-- Acordeón 2: Servicios opcionales -->
+                <div class="accordion-item extras {{claseExtras}}" >
+                    <button class="accordion-toggle">
+                        <span class="banderita material-symbols-outlined">shadow_add </span>
+                        <span>Servicios adicionales opcionales</span>
+                        <span class="material-symbols-outlined arrow">stat_minus_1</span>
+                    </button>
+                    <hr>
+                    <div class="accordion-content">
+                        <div class="{{claseIntro1}}"> 
+                            <hr>
+                            <div class="subrallado">
+                                <span class="visitas-opcionales material-symbols-outlined">map </span> <strong>CATEGORÍA OPCIÓN PAQUETE VISITAS</strong>
+                            </div>
+                            <hr>
+                            <p >Esta opción, además de las visitas incluidas en el programa base, incluye las siguientes visitas:</p>
+                        </div>
+                        <ul id="extras-list">{{visitasOpcionales}}</ul>
+                        <div id="intro-comidas" class="{{claseIntro2}}"> 
+                            <hr>
+                            <div class="subrallado">
+                                <span class="visitas-opcionales material-symbols-outlined">restaurant </span><strong>CATEGORÍA OPCIÓN PAQUETE COMIDAS</strong> 
+                            </div>
+                            <hr>    
+                            <p >Este itinerario puede realizarse en la versión opción paquete de comidas.</p>
+                        </div>
+                        <ul>
+                            <li> Este itinerario ofrece un total de {{comidas}} comidas</li>
+                        </ul>    
+                    </div>
+                </div>
             </div>
         </div>      
     </div>
