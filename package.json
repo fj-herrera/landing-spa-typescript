@@ -9,5 +9,9 @@
     "build": "vite build",
     "preview": "vite preview",
     "docs": "typedoc"
+  },
+  "dependencies": {
+    "bootstrap": "^5.3.7",
+    "sass": "^1.89.2"
   }
 }

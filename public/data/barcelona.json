@@ -1,34 +1,32 @@
 {
   "itinerarios": [ 
-    {
+    {"iti":"----------------------------------",
     "codigo": "AA001",
     "activo": true,
     "fechas":[
-      "1, 5 y 23 SEP",
+      "21, 22 y 23 SEP",
       "5, 10, 17 y 21 OCT"
+      ],
+    "fechasOf":[
+      "23 SEP"
       ],
     "precios":["3045","1967"],
     "urlReserva": ["URL-iti1", "URL-iti2"],
     "pdfs": [
-      "itinerario_completo.pdf",
-      "flyer.pdf"
-      ]
+      "itinerario_completo.pdf", "flyer.pdf"]
     },
-    {
+    {"iti":"----------------------------------",
       "codigo": "AA002",
       "activo": true,
       "fechas":[
         "1, 2, 3 y 4 AGO"
-       
       ],
       "precios":["2045"],
       "urlReserva": ["URL-iti1"],
       "pdfs": [
-        "itinerario_completo.pdf",
-        "flyer.pdf"
-      ]
+        "itinerario_completo.pdf", "flyer.pdf"]
     },
-    {
+    {"iti":"----------------------------------",
       "codigo": "AA003",
       "activo": true,
       "fechas":[
@@ -38,27 +36,21 @@
       "precios":["2000","1000","3000"],
       "urlReserva": ["URL-iti1", "URL-iti2", "URL-iti3"],
       "pdfs": [
-        "itinerario_completo.pdf",
-        "flyer.pdf",
-        "flyer.pdf-2"
-      ]
+        "itinerario_completo.pdf","flyer.pdf","flyer.pdf-2"]
     },
-    
-    {
+    {"iti":"----------------------------------",
       "codigo": "AA004",
       "activo": true,
       "fechas":[
-        "1, 5 y 23 SEP",
         "5, 10, 17 y 21 OCT"
+      ],
+      "fechasOf":[
+        "10 OCT"
       ],
       "precios":["","","3000"],
       "urlReserva": ["", "", "URL-iti3"],
       "pdfs": [
-        "itinerario_completo.pdf",
-        "",
-        "flyer.pdf-2"
-        
-      ]
+        "itinerario_completo.pdf", "","flyer.pdf-2"]
     }   
   ]
 }

@@ -67,6 +67,7 @@ export class Controller {
 
         // Renderiza los itinerarios usando la vista
         ItinerariosView.render(lista, origenActual!.iata);
+
         console.log(origen + " | Itinerarios cargados:", lista);
        // Renderiza el menú en modo origen
         MenuView.render(origenes, "origen");

@@ -1,25 +1,67 @@
 import { Itinerario as ItinerarioModel } from "../models/Itinerario";
 import { IMG, PDF } from "../config/config";
+import { esFechaOferta } from "../services/fechasService";
 
 export class Itinerario {
 
+    static resaltarFechasOf(fechasBloque: string[], fechasOferta: string[]): string {
+        // Helper para unir días con formato español
+        function unirDias(diasHTML: string[]): string {
+            if (diasHTML.length === 1) return diasHTML[0];
+            if (diasHTML.length === 2) return `${diasHTML[0]} y ${diasHTML[1]}`;
+            return diasHTML.slice(0, -1).join(", ") + " y " + diasHTML[diasHTML.length - 1];
+        }
+
+        return fechasBloque.map(bloque => {
+            // Extrae el mes (las 3 últimas letras)
+            const mesMatch = bloque.match(/([A-Z]{3})$/);
+            const mes = mesMatch ? mesMatch[1] : "";
+            // Extrae los días (todo lo que no es el mes)
+            const diasParte = bloque.replace(mes, "").replace(/y/g, ",");
+            const dias = diasParte.split(",").map(d => d.trim()).filter(d => d);
+
+            // Genera el HTML de los días, resaltando los que están en fechasOferta
+            const diasHTML = dias.map(dia => {
+                const clave = `${dia} ${mes}`;
+                if (fechasOferta.includes(clave)) {
+                    return `<span class="fecha-oferta">${dia}</span>`;
+                }
+                return dia;
+            });
+
+            // Une los días con el formato correcto y pone el mes en negrita    
+            return `${unirDias(diasHTML)} <strong>${mes}</strong>`;
+        }).join(" | ");
+    }
 
     // Metodo para mostrar u ocultar botones de Flyers y Precios
     private static logicaBotones(it: ItinerarioModel) {
+        
         let claseBtn1 = "boton-pdf", claseBtn2 = "boton-pdf",
             claseBtn3 = "boton-pdf hidden",claseReserva1 = "contenedor-precio",
             claseReserva2 = "contenedor-precio",claseReserva3 = "contenedor-precio";
-        
+
+        // Si no hay días en oferta, oculta solo el btn3, reserva3 y pdf3 (oferta)
+        const tieneDiasOferta = Array.isArray(it.fechasOf) && it.fechasOf.length > 0;
+        if (!tieneDiasOferta) {
+            claseBtn3 += " hidden";
+            claseReserva3 += " hidden";
+            // pdf3 se oculta con claseBtn3
+        }
+
+        // Si solo tiene el 1er precio
         if (it.precios.length === 1) {
             claseBtn3 += " hidden";
             claseReserva2 += " hidden";claseReserva3 += " hidden";
+        // Si solo tiene el 1er y 2º precio    
         } else if (it.precios.length === 2) {
-            claseReserva3 += " hidden";   
-        } else if (it.precios.length === 3) {  
-            if (it.precios[0] === "" || it.precios[1] === "") {
-            // Si solo tiene el 3er precio      
-            claseBtn2 += " hidden"; claseBtn3 = "boton-pdf";
-            claseReserva1 += " hidden"; claseReserva2 += " hidden";
+            claseReserva3 += " hidden";  
+        // Si tiene los 3 precios
+        } else if (it.precios.length === 3) { 
+            // Si solo tiene el 3er precio    
+            if (it.precios[0] === "" || it.precios[1] === "") {  
+                claseBtn2 += " hidden"; claseBtn3 = "boton-pdf";
+                claseReserva1 += " hidden"; claseReserva2 += " hidden";
             } else {
             // Si tiene los 3 precios  
             claseBtn2 = "boton-pdf mitad"; claseBtn3 = "boton-pdf mitad";
@@ -64,6 +106,19 @@ export class Itinerario {
 
         // Une los bloques transformados
         const fechasHTML = bloquesConNegrita.join(" ");
+
+        // Si hay fechas de oferta, resalta las que coinciden
+        const fechasConOfertas = this.resaltarFechasOf(
+            (it.fechasTexto ?? "").split("|").map(b => b.trim()),
+            it.fechasOf ?? []
+        );
+            
+
+        const fechasHTMLFinal = fechasConOfertas;
+
+        // Reemplaza fechasHTML por fechasHTMLFinal si hay ofertas
+        const fechasParaUsar = (it.fechasOf && it.fechasOf.length > 0) ? fechasHTMLFinal : fechasHTML;
+
         const visitasIncluidas = it.visitas.map(v => `<li>${v}</li>`).join("");    
         
         const vuelos = it.vuelos?.replace(/Esp/g, iata) ?? "";
@@ -110,7 +165,7 @@ export class Itinerario {
             .replace("{{noches}}", noches)
             .replace("{{ciudades}}", lasCiudades)
             .replace("{{categorias}}", lasCategorias)
-            .replace("{{fechas}}", fechasHTML)
+            .replace("{{fechas}}", fechasParaUsar)
             .replace("{{vuelos}}", vuelos)
             .replace("{{visitasIncluidas}}", visitasIncluidas)
             .replace("{{comidas}}", comidasTexto)

@@ -1,0 +1,117 @@
+
+
+
+
+/* ======================
+   ++ 1200 ancho
+====================== */
+
+@media  (width > 2000px) {
+.video-fondo{ height: 110%;}
+    
+}
+
+/* ======================
+    1600 >> 2000 ancho
+====================== */
+@media(min-width: 1600px) and (max-width:2000px){
+    .video-fondo{ height: 110%;}
+    .foto-url{max-width: 100%;}
+}
+
+/* ======================
+    1200 >> 1599 ancho
+====================== */
+@media(min-width: 1200px) and (max-width:1599px){
+    
+    .video-fondo{ height: 110%;}
+   
+    .foto-url{max-width: 100%;min-width: 300px;}
+    
+    #itinerarios>div { width:49%;}
+    .bloque-i{min-width:300px!important; max-width: 50%!important;}
+    .info{max-width: 42%!important;}
+
+   /* botones reserva */ 
+   .reserva span{font-size: var(--btn-iti-txt-l);}  
+     a.boton-ventas .btn-outline-custom, 
+    .btn.boton-ventas .btn-outline-custom {padding: 4px; min-width: 85px;
+    }
+}
+
+/* ======================
+    990 >> 1199 ancho
+====================== */
+@media (min-width: 990px) and  (max-width: 1199px) {
+  .video-fondo{ height: 110%;}
+  .reserva span{font-size: var(--btn-iti-txt-l);} 
+  
+  /* botones reserva */ 
+  .reserva span{font-size: var(--btn-iti-txt-l);}    
+  a.boton-ventas.btn-outline-custom, 
+    .btn.boton-ventas.btn-outline-custom {padding: 4px; min-width: 85px;
+    }
+
+ 
+  #itinerarios>div { width:90%!important;}
+  .bloque-i{width:33%;}
+  .info{width: 66%;}
+    .foto-url{max-width: 100%; min-width: 250px;}
+}
+
+/* ======================
+    775 >> 998 ancho
+====================== */
+@media(min-width: 775px) and (max-width:998px){
+
+
+    #itinerarios>div { width:90%;}
+        .bloque-i{width:40%;}
+        .info{width: 59%;}
+        .foto-url{max-width: 100%; min-width: 200px;}
+
+    .reserva span{font-size: var(--btn-iti-txt-s)}  
+    a.boton-ventas .btn-outline-custom, 
+    .btn.boton-ventas .btn-outline-custom {padding: 4px; min-width: 85px;
+    }
+    
+}
+
+/* ======================
+    575 >> 774 ancho
+====================== */
+@media(min-width: 575px) and (max-width:774px){
+     #itinerarios>div { width:90%;}
+        .bloque-i{width:50%;}
+        .info{width: 49%;}
+        .foto-url{max-width: 100%; min-width: 200px;}
+
+        .reserva span{font-size: var(--btn-iti-txt-s);}  
+    a.boton-ventas .btn-outline-custom, 
+    .btn.boton-ventas .btn-outline-custom {padding: 2px; min-width: 70px!important;
+    }
+}
+/* ======================
+    425 >> 574 ancho
+====================== */
+@media(min-width: 425px) and (max-width:574px){
+    #itinerarios>div { width:90%;}
+        .bloque-i{width:100%;}
+        .info{width: 100%;}
+        .foto-url{max-width: 100%; min-width: 300px;}
+
+}
+/* ======================
+    320 >> 424 ancho
+====================== */
+@media(min-width: 320px) and (max-width:424px){
+
+}
+
+
+/* ======================
+   -- 320 
+====================== */
+@media(max-width:424px){
+ body{ display: none;}
+}

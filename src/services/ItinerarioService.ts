@@ -36,6 +36,8 @@ export class ItinerarioService {
 
                 // Filtra las fechas válidas desde extra.fechas
                 const fechasValidas = filtrarFechasFuturas(extra.fechas);
+
+                
                 // Genera el texto formateado para mostrar (opcional)
                 const fechasTexto = fechasValidas.join(" | ");
                 // Establece si está activo
@@ -56,6 +58,7 @@ export class ItinerarioService {
                     base.visitasOpcionales,
                     base.comidas,
                     fechasValidas,
+                    extra.fechasOf,
                     extra.precios,
                     extra.urlReserva,
                     extra.pdfs,

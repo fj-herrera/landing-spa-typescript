@@ -1,4 +1,5 @@
 
+import { IMG } from "../config/config";
 
 export class DestacadoView {
     static render(
@@ -15,12 +16,12 @@ export class DestacadoView {
             case "video":
                 contenidoHTML = `
           <video autoplay muted loop class="video-fondo">
-            <source src="${destacado}" type="video/mp4" />
+            <source src="${IMG}${destacado}" type="video/mp4" />
           </video>
         `;
                 break;
             case "imagen":
-                contenidoHTML = `<img src="${destacado}" alt="Banner destacado" />`;
+                contenidoHTML = `<img src="${IMG}${destacado}" alt="Banner destacado" />`;
                 break;
             case "html":
                 contenidoHTML = destacado;

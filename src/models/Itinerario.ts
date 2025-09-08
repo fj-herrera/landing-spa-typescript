@@ -13,6 +13,7 @@ export class Itinerario {
         public visitasOpcionales: string[],
         public comidas: string[],
         public fechas: string[],
+        public fechasOf: string[],
         public precios: string[],
         public urlReserva: string[],
         public pdfs: string[],

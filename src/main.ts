@@ -1,7 +1,10 @@
+import '../assets/css/global.css';
+import '../assets/css/main.css';
+import '../assets/css/itinerario.css';
+import '../assets/css/responsive.css';
+
 import { App } from "./core/App.js";
 import { ItinerarioService } from "./services/ItinerarioService.js";
-import { OrigenService } from "./services/OrigenService.js";
-import { MenuView } from "./views/MenuView.js";
 import { Router } from "./core/Router.js";
 
 // Espera a que el DOM esté completamente cargado antes de inicializar el enrutador
