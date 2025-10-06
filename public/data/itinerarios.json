@@ -15,7 +15,8 @@
       "el thisen"
     ],
     "visitasOpcionales":["1", "2", "3"],
-    "comidas": "5"
+    "comidas": "5",
+    "paises": ["Italia", "Francia"]
     
   },
   {
@@ -34,8 +35,8 @@
       "el thisen"
     ],
     "visitasOpcionales":[],
-    "comidas": ""
-    
+    "comidas": "",
+    "paises": ["Francia"]
   },
   {
     "codigo": "AA003",
@@ -53,8 +54,8 @@
       "el thisen"
     ],
     "visitasOpcionales":[],
-    "comidas": "5"
-    
+    "comidas": "5",
+    "paises": ["Italia"]
   },
    {
     "codigo": "AA004",
@@ -72,7 +73,7 @@
       "el thisen"
     ],
     "visitasOpcionales":[],
-    "comidas": "5"
-    
+    "comidas": "5",
+    "paises": ["Francia"]
   }
 ]

@@ -9,6 +9,8 @@ import { DestacadoView } from "../views/DestacadoView";
 import { FooterView } from "../views/FooterView";
 import { OrigenService } from "../services/OrigenService";
 import { MenuView } from "../views/MenuView";
+import { Filtro } from "../components/Filtro";
+import { mostrarFiltroPaises } from "../config/config";
 
 // Define la clase controladora general de la landing
 export class Controller {
@@ -57,6 +59,9 @@ export class Controller {
         // Carga la lista de itinerarios desde el servicio, según el origen pasado
         const lista = await ItinerarioService.cargarItinerarios(origen);
 
+        // Obtener países únicos de los itinerarios para el filtro (si está habilitado)
+        const paisesUnicos = mostrarFiltroPaises ? Filtro.obtenerPaisesUnicos(lista) : [];
+
         // Cambia el bloque del legal segun la version
         const origenes = await OrigenService.cargarTodos();
         const origenActual = origenes.find((o) => o.id === origen);
@@ -69,8 +74,29 @@ export class Controller {
         ItinerariosView.render(lista, origenActual!.iata);
 
         console.log(origen + " | Itinerarios cargados:", lista);
-       // Renderiza el menú en modo origen
-        MenuView.render(origenes, "origen");
+       // Renderiza el menú en modo origen con filtro de países
+        MenuView.render(origenes, "origen", paisesUnicos);
+        
+        // Configurar el listener para el filtro de países (solo si está habilitado)
+        if (mostrarFiltroPaises) {
+            document.addEventListener('paisSeleccionado', (event: any) => {
+                const paisSeleccionado = event.detail.pais;
+                console.log('País seleccionado:', paisSeleccionado);
+                
+                // Filtrar itinerarios por país
+                const itinerariosFiltrados = paisSeleccionado 
+                    ? lista.filter(itinerario => 
+                        itinerario.paises && itinerario.paises.includes(paisSeleccionado))
+                    : lista;
+                
+                // Re-renderizar la vista con los itinerarios filtrados
+                ItinerariosView.render(itinerariosFiltrados, origenActual!.iata);
+                
+                // Re-renderizar el menú manteniendo la selección
+                MenuView.render(origenes, "origen", paisesUnicos, paisSeleccionado);
+            });
+        }
+        
         ItinerariosView.activarScrollMenu();
     }
 

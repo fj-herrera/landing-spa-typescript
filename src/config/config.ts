@@ -19,4 +19,7 @@ export const ALTO_ITINERARIO = "400px";
 // Activar o desactivar el filtrado de fechas
 export const filtrarFechasPasadas = true;
 export const cadenciaFechas = 0;
-// propiedades sub menú
+
+// Activar o desactivar el filtro de países
+export const mostrarFiltroPaises = true;
+

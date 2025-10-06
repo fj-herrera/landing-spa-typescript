@@ -62,6 +62,7 @@ export class ItinerarioService {
                     extra.precios,
                     extra.urlReserva,
                     extra.pdfs,
+                    base.paises,
                     fechasTexto
                 );
                 // Elimina los Nulls devueltos cuando no encuentra coincidencia
